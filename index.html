@@ -31,5 +31,6 @@ function del(i,b){if(pend!==i){pend=i;b.textContent='Confirmer ?';setTimeout(()=
 document.querySelectorAll('.nb').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll('.nb').forEach(x=>x.classList.toggle('on',x===b));render()});
 (async()=>{let base=[];try{const r=await fetch('liste.json?'+Date.now());base=(await r.json()).levels||[]}catch(e){}levels=base.sort((a,b)=>a.rank-b.rank);if(admin){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(Array.isArray(d))levels=d}catch(e){}}render();})();
 </script>
+<script src="plus-dur.js"></script>
 </body>
 </html>
